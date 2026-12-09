@@ -99,7 +99,7 @@ def export_image_bytes(image: Image.Image, preset_key: str) -> tuple[bytes, str,
 
         processed.save(output, **save_kwargs)
         mime = "image/tiff"
-        extension = "tiff"
+        extension = "tif"
 
     else:
         raise ValueError(f"Unsupported export format: {fmt}")
