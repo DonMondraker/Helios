@@ -309,3 +309,45 @@ iframe {
     width: 100% !important;
     box-sizing: border-box;
 }
+
+/* ===== Scrollable Illustration Navigation ===== */
+
+[data-testid="stHorizontalBlock"]:has(
+    > [data-testid="stColumn"]
+    > [data-testid="stVerticalBlock"]
+    > [class*="st-key-illustration_tile_"]
+) {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 8px !important;
+    padding: 4px 2px 10px 2px;
+    box-sizing: border-box;
+    scrollbar-width: thin;
+    scrollbar-color: #50ae91 #242827;
+}
+
+[data-testid="stHorizontalBlock"]:has(
+    > [data-testid="stColumn"]
+    > [data-testid="stVerticalBlock"]
+    > [class*="st-key-illustration_tile_"]
+) > [data-testid="stColumn"] {
+    flex: 0 0 80px !important;
+    width: 80px !important;
+    min-width: 80px !important;
+    max-width: 80px !important;
+}
+
+[class*="st-key-illustration_tile_"] button {
+    width: 100% !important;
+    white-space: nowrap !important;
+}
+
+[class*="st-key-illustration_tile_"] button p {
+    white-space: nowrap !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+}

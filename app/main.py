@@ -1815,50 +1815,52 @@ def main():
 
             if project_illustrations:
 
-                if project_illustrations:
+                active_navigation_illustration = get_illustration(
+                    st.session_state.helios_project,
+                    st.session_state.active_illustration_id,
+                )
 
-                    active_navigation_illustration = get_illustration(
-                        st.session_state.helios_project,
-                        st.session_state.active_illustration_id,
+                if active_navigation_illustration is not None:
+                    st.caption(
+                        f"Active illustration: {active_navigation_illustration['name']}"
                     )
 
-                    if active_navigation_illustration is not None:
-                        st.caption(
-                            f"Active illustration: {active_navigation_illustration['name']}"
-                        )
+                illustration_navigation_col, manage_navigation_col = st.columns(
+                    [20, 1]
+                )
+
+                with illustration_navigation_col:
 
                     navigation_columns = st.columns(
-                        [1.4] * len(project_illustrations) + [7, 1]
+                        len(project_illustrations)
                     )
 
-                manage_navigation_col = navigation_columns[-1]
+                    for index, illustration in enumerate(project_illustrations):
+                        illustration_id = illustration["illustration_id"]
+                        illustration_name = illustration["name"]
 
-                for index, illustration in enumerate(project_illustrations):
-                    illustration_id = illustration["illustration_id"]
-                    illustration_name = illustration["name"]
-
-                    is_active = (
-                            illustration_id
-                            == st.session_state.active_illustration_id
-                    )
-
-                    if st.session_state.get("annotation_switch_debug"):
-                        st.write(
-                            "Annotation switch debug:",
-                            st.session_state["annotation_switch_debug"],
+                        is_active = (
+                                illustration_id
+                                == st.session_state.active_illustration_id
                         )
 
-                    with navigation_columns[index % len(navigation_columns)]:
-                        if st.button(
-                                f"Img{index + 1}",
-                                key=f"illustration_tile_{illustration_id}",
-                                help=illustration_name,
-                                disabled=is_active,
-                                use_container_width=True,
-                                type="primary" if is_active else "secondary",
-                        ):
-                            st.session_state["pending_illustration_switch"] = illustration_id
-                            st.rerun()
+                        if st.session_state.get("annotation_switch_debug"):
+                            st.write(
+                                "Annotation switch debug:",
+                                st.session_state["annotation_switch_debug"],
+                            )
+
+                        with navigation_columns[index]:
+                            if st.button(
+                                    f"Img{index + 1}",
+                                    key=f"illustration_tile_{illustration_id}",
+                                    help=illustration_name,
+                                    disabled=is_active,
+                                    use_container_width=True,
+                                    type="primary" if is_active else "secondary",
+                            ):
+                                st.session_state["pending_illustration_switch"] = illustration_id
+                                st.rerun()
 
             # Illustration management: rename the active illustration.
             active_illustration = get_illustration(
