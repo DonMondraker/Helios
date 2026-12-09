@@ -9,6 +9,8 @@ import uuid
 from uuid import uuid4
 from io import BytesIO
 from copy import deepcopy
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 from ui.uploader import upload_image
 from vision.mask_handler import (
@@ -1018,8 +1020,13 @@ def render_project_startup():
     for project in projects:
         with st.container(border=True):
             st.markdown(f"**{project['project_name']}**")
+
+            local_updated_at = datetime.fromisoformat(
+                project["updated_at"]
+            ).astimezone(ZoneInfo("Europe/Stockholm"))
+
             st.caption(
-                f"Last updated: {project['updated_at']}"
+                f"Last updated: {local_updated_at.strftime('%d %b %Y, %H:%M')}"
             )
 
             open_col, _, rename_col, delete_col = st.columns(
