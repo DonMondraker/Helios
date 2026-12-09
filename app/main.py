@@ -64,7 +64,7 @@ from vision.mask_handler import (
 from helios_editor.helios_editor_component import helios_editor
 from exporting.react_state_export import draw_react_editor_state
 
-version = "2.0.2"
+version = "2.0.3"
 
 EXPORT_FINAL_SIZE = (599, 415)
 
