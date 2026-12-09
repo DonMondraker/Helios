@@ -351,3 +351,18 @@ iframe {
     word-break: normal !important;
     overflow-wrap: normal !important;
 }
+
+/* ===== Active Illustration Navigation Button ===== */
+
+[class*="st-key-illustration_tile_"] button:disabled {
+    background-color: #50ae91 !important;
+    border-color: #50ae91 !important;
+    color: #0f172a !important;
+    opacity: 1 !important;
+    cursor: default !important;
+}
+
+[class*="st-key-illustration_tile_"] button:disabled p {
+    color: #0f172a !important;
+    opacity: 1 !important;
+}
