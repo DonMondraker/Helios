@@ -920,7 +920,7 @@ function App({
         height: image.height,
       });
 
-      setScale((containerWidth / image.width) * 0.925);
+      setScale(containerWidth / image.width);
     };
 
     updateScale();
@@ -1134,7 +1134,7 @@ function App({
       <div
         style={{
           display: "flex",
-          gap: 24,
+          gap: 8,
           alignItems: "flex-start",
           background: "#222222",
         }}
@@ -2100,7 +2100,7 @@ function App({
         <div
           style={{
             position: "relative",
-            width: 280,
+            width: 360,
             background: "#1c1d1d",
             border: "none",
             borderRadius: 12,
