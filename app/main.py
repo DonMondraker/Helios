@@ -1762,6 +1762,8 @@ def main():
                             )
 
                     except Exception as e:
+                        st.session_state.batch_export_active = False
+                        st.session_state.batch_export_zip_bytes = None
                         st.error(f"Export error: {e}")
                 else:
                     st.info("Add an illustration to enable export.")
@@ -2273,7 +2275,7 @@ def main():
                     if st.session_state.get("batch_export_active"):
                         st.session_state.batch_export_images.append(
                             {
-                                "name": f"illustration_{st.session_state.batch_export_index + 1:02d}",
+                                "name": active_illustration["name"],
                                 "image": exported_image.copy(),
                             }
                         )

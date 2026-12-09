@@ -125,11 +125,23 @@ def export_illustrations_zip(
             zip_buffer, "w", zipfile.ZIP_DEFLATED
     ) as zipf:
 
-        for index, illustration in enumerate(illustrations, start=1):
-            image = illustration["image"]
+        used_filenames = set()
 
-            # Numbering ensures unique filenames even when names repeat.
-            base_name = f"illustration_{index:02d}"
+        for illustration in illustrations:
+            image = illustration["image"]
+            base_name = illustration["name"]
+
+            if (
+                    not base_name.strip()
+                    or base_name != base_name.strip()
+                    or base_name.endswith(".")
+                    or any(char in base_name for char in '<>:"/\\|?*')
+                    or any(ord(char) < 32 for char in base_name)
+            ):
+                raise ValueError(
+                    f"Invalid illustration name: '{base_name}'. "
+                    "Please rename the illustration before exporting."
+                )
 
             for preset_key in bundle["presets"]:
                 file_bytes, _, extension = export_image_bytes(
@@ -137,10 +149,15 @@ def export_illustrations_zip(
                     preset_key,
                 )
 
-                filename = (
-                    f"{base_name}_{preset_key}.{extension}"
-                )
+                filename = f"{base_name}.{extension}"
 
+                if filename.casefold() in used_filenames:
+                    raise ValueError(
+                        f"Duplicate export filename: '{filename}'. "
+                        "Please use unique illustration names."
+                    )
+
+                used_filenames.add(filename.casefold())
                 zipf.writestr(filename, file_bytes)
 
     zip_buffer.seek(0)
