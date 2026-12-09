@@ -1838,6 +1838,11 @@ def main():
 
                 with illustration_navigation_col:
 
+                    st.markdown(
+                        '<span id="helios-illustration-navigation"></span>',
+                        unsafe_allow_html=True,
+                    )
+
                     navigation_columns = st.columns(
                         len(project_illustrations)
                     )

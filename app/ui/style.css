@@ -310,12 +310,45 @@ iframe {
     box-sizing: border-box;
 }
 
+/* ===== Illustration Navigation Marker ===== */
+
+:is(
+    [data-testid="stElementContainer"],
+    [data-testid="element-container"]
+):has(#helios-illustration-navigation) {
+    display: none !important;
+}
+
 /* ===== Scrollable Illustration Navigation ===== */
 
-[data-testid="stHorizontalBlock"]:has(
-    > [data-testid="stColumn"]
-    > [data-testid="stVerticalBlock"]
-    > [class*="st-key-illustration_tile_"]
+[data-testid="stVerticalBlock"]:has(
+    > :is(
+        [data-testid="stElementContainer"],
+        [data-testid="element-container"]
+    ) #helios-illustration-navigation
+) > :is(
+    [data-testid="stHorizontalBlock"],
+    [data-testid="stLayoutWrapper"]
+) {
+    min-width: 0 !important;
+    width: 100% !important;
+}
+
+:is(
+    [data-testid="stVerticalBlock"]:has(
+        > :is(
+            [data-testid="stElementContainer"],
+            [data-testid="element-container"]
+        ) #helios-illustration-navigation
+    ) > [data-testid="stHorizontalBlock"],
+
+    [data-testid="stVerticalBlock"]:has(
+        > :is(
+            [data-testid="stElementContainer"],
+            [data-testid="element-container"]
+        ) #helios-illustration-navigation
+    ) > [data-testid="stLayoutWrapper"]
+      > [data-testid="stHorizontalBlock"]
 ) {
     display: flex !important;
     flex-wrap: nowrap !important;
@@ -330,23 +363,51 @@ iframe {
     scrollbar-color: #50ae91 #242827;
 }
 
-[data-testid="stHorizontalBlock"]:has(
-    > [data-testid="stColumn"]
-    > [data-testid="stVerticalBlock"]
-    > [class*="st-key-illustration_tile_"]
-) > [data-testid="stColumn"] {
+/* ===== Fixed-width Illustration Columns ===== */
+
+:is(
+    [data-testid="stVerticalBlock"]:has(
+        > :is(
+            [data-testid="stElementContainer"],
+            [data-testid="element-container"]
+        ) #helios-illustration-navigation
+    ) > [data-testid="stHorizontalBlock"],
+
+    [data-testid="stVerticalBlock"]:has(
+        > :is(
+            [data-testid="stElementContainer"],
+            [data-testid="element-container"]
+        ) #helios-illustration-navigation
+    ) > [data-testid="stLayoutWrapper"]
+      > [data-testid="stHorizontalBlock"]
+) > :is(
+    [data-testid="column"],
+    [data-testid="stColumn"]
+) {
     flex: 0 0 80px !important;
     width: 80px !important;
     min-width: 80px !important;
     max-width: 80px !important;
 }
 
-[class*="st-key-illustration_tile_"] button {
+/* ===== Illustration Navigation Buttons ===== */
+
+[data-testid="stVerticalBlock"]:has(
+    > :is(
+        [data-testid="stElementContainer"],
+        [data-testid="element-container"]
+    ) #helios-illustration-navigation
+) [data-testid="stTooltipHoverTarget"] > button {
     width: 100% !important;
     white-space: nowrap !important;
 }
 
-[class*="st-key-illustration_tile_"] button p {
+[data-testid="stVerticalBlock"]:has(
+    > :is(
+        [data-testid="stElementContainer"],
+        [data-testid="element-container"]
+    ) #helios-illustration-navigation
+) [data-testid="stTooltipHoverTarget"] > button p {
     white-space: nowrap !important;
     word-break: normal !important;
     overflow-wrap: normal !important;
@@ -354,7 +415,12 @@ iframe {
 
 /* ===== Active Illustration Navigation Button ===== */
 
-[class*="st-key-illustration_tile_"] button:disabled {
+[data-testid="stVerticalBlock"]:has(
+    > :is(
+        [data-testid="stElementContainer"],
+        [data-testid="element-container"]
+    ) #helios-illustration-navigation
+) [data-testid="stTooltipHoverTarget"] > button:disabled {
     background-color: #50ae91 !important;
     border-color: #50ae91 !important;
     color: #0f172a !important;
@@ -362,7 +428,12 @@ iframe {
     cursor: default !important;
 }
 
-[class*="st-key-illustration_tile_"] button:disabled p {
+[data-testid="stVerticalBlock"]:has(
+    > :is(
+        [data-testid="stElementContainer"],
+        [data-testid="element-container"]
+    ) #helios-illustration-navigation
+) [data-testid="stTooltipHoverTarget"] > button:disabled p {
     color: #0f172a !important;
     opacity: 1 !important;
 }
